@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2: Food & New Year — 10 Супер-игр!</title>
+<style>
+  :root {
+    --bg1: #FF6B6B;
+    --bg2: #FFD93D;
+    --bg3: #6BCB77;
+    --bg4: #4D96FF;
+    --bg5: #9B5DE5;
+    --card-bg: #FFFFFF;
+    --text-dark: #1E1E2E;
+    --accent: #FF3366;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 25%, #A1C4FD 60%, #84FAB0 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #FF3366, #FF9900, #33CC33, #3399FF, #9933FF);
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.7em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+  .star-badge {
+    background: #FFD700;
+    color: #5A3800;
+    font-weight: 900;
+    font-size: 1.2em;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 3px solid #FFF;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  .progress-wrap {
+    background: rgba(255,255,255,0.4);
+    border-radius: 20px;
+    width: 200px;
+    height: 22px;
+    overflow: hidden;
+    border: 2px solid #FFF;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FFE600, #00FF88);
+    transition: width 0.4s ease;
+  }
+  .top-btn {
+    border: none;
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.15s;
+  }
+  .top-btn:active { transform: scale(0.95); }
+  .btn-music { background: #00E5FF; color: #003344; }
+  .btn-cheat { background: #FFEA00; color: #4A3B00; }
+  .btn-cert { background: #FF4081; color: #FFF; }
+  .btn-home { background: #FFFFFF; color: #333; }
+
+  .container {
+    max-width: 960px;
+    margin: 25px auto;
+    padding: 0 15px 40px 15px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .game-card {
+    background: white;
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border: 4px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+  }
+  .gc-1 { border-color: #FF595E; background: linear-gradient(180deg, #FFF5F5, #FFE3E3); }
+  .gc-2 { border-color: #FFCA3A; background: linear-gradient(180deg, #FFFDF0, #FFF3BF); }
+  .gc-3 { border-color: #8AC926; background: linear-gradient(180deg, #F6FFF0, #E3FAC8); }
+  .gc-4 { border-color: #1982C4; background: linear-gradient(180deg, #F0F9FF, #D0EBFF); }
+  .gc-5 { border-color: #6A4C93; background: linear-gradient(180deg, #F8F0FF, #E5DBFF); }
+  .gc-6 { border-color: #FF7B00; background: linear-gradient(180deg, #FFF8F0, #FFE8CC); }
+  .gc-7 { border-color: #00BBF9; background: linear-gradient(180deg, #F0FCFF, #C5F6FA); }
+  .gc-8 { border-color: #F15BB5; background: linear-gradient(180deg, #FFF0F8, #FFDEEB); }
+  .gc-9 { border-color: #00F5D4; background: linear-gradient(180deg, #F0FFF9, #C3FAE8); }
+  .gc-10 { border-color: #9B5DE5; background: linear-gradient(180deg, #F9F0FF, #F3D9FA); }
+
+  .game-icon { font-size: 3.2em; margin-bottom: 8px; }
+  .game-title { font-size: 1.25em; font-weight: 800; margin-bottom: 6px; color: #222; }
+  .game-desc { font-size: 0.95em; color: #555; margin-bottom: 12px; }
+  .game-stars {
+    display: inline-block;
+    background: #FFD700;
+    color: #5A3800;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.9em;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .play-box {
+    background: white;
+    border-radius: 26px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border: 5px solid #FFCA3A;
+    text-align: center;
+  }
+  .play-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .play-title { font-size: 1.5em; font-weight: 900; color: #FF3366; margin: 0; }
+  .question-box {
+    background: linear-gradient(135deg, #FFF9DB, #FFF3BF);
+    border: 3px dashed #FF9900;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    font-size: 1.35em;
+    font-weight: bold;
+  }
+  .speak-btn {
+    background: #4D96FF;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    box-shadow: 0 4px 10px rgba(77,150,255,0.4);
+  }
+  .speak-btn:hover { background: #2B7BFF; }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 15px;
+  }
+  .opt-btn {
+    background: linear-gradient(180deg, #FFFFFF, #F1F3F5);
+    border: 3px solid #4D96FF;
+    border-radius: 18px;
+    padding: 16px;
+    font-size: 1.15em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #1E1E2E;
+  }
+  .opt-btn:hover { background: #E7F5FF; transform: scale(1.03); }
+  .opt-btn.correct { background: #6BCB77 !important; color: white; border-color: #2B8A3E; }
+  .opt-btn.wrong { background: #FF6B6B !important; color: white; border-color: #C92A2A; }
+
+  .letter-bank, .word-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0;
+  }
+  .letter-tile {
+    background: #FFCA3A;
+    color: #333;
+    border: 3px solid #FF9900;
+    border-radius: 12px;
+    width: 46px;
+    height: 50px;
+    font-size: 1.5em;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #D97706;
+  }
+  .letter-tile.used { opacity: 0.3; pointer-events: none; }
+  .slot-tile {
+    background: #F8F9FA;
+    border: 3px dashed #9B5DE5;
+    border-radius: 12px;
+    width: 46px;
+    height: 50px;
+    font-size: 1.5em;
+    font-weight: 900;
+    color: #6A4C93;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .mem-card {
+    background: linear-gradient(135deg, #FF595E, #FF924C);
+    color: white;
+    border-radius: 16px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+    user-select: none;
+  }
+  .mem-card.flipped, .mem-card.matched {
+    background: #FFF9DB;
+    color: #222;
+    border: 3px solid #6BCB77;
+  }
+  .mem-card.matched { background: #D3F9D8; }
+
+  .feedback-msg {
+    font-size: 1.35em;
+    font-weight: 900;
+    margin-top: 15px;
+    min-height: 36px;
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65);
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .modal-content {
+    background: white;
+    max-width: 820px;
+    margin: 20px auto;
+    border-radius: 26px;
+    padding: 25px;
+    position: relative;
+    border: 6px solid #FFCA3A;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  }
+  .close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 2em;
+    font-weight: bold;
+    cursor: pointer;
+    color: #FF3366;
+    background: none;
+    border: none;
+  }
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+  }
+  .cheat-table th, .cheat-table td {
+    border: 2px solid #FFD93D;
+    padding: 10px;
+    text-align: left;
+  }
+  .cheat-table th { background: #FFF3BF; }
+
+  /* Certificate */
+  .cert-box {
+    background: linear-gradient(135deg, #FFFDF5 0%, #FFF3BF 50%, #FFE3E3 100%);
+    border: 10px double #FF9900;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+  }
+  .cert-title {
+    font-size: 2.3em;
+    font-weight: 900;
+    color: #D9480F;
+    margin: 10px 0;
+    text-transform: uppercase;
+  }
+  .cert-name-input {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #FF3366;
+    background: transparent;
+    padding: 5px 15px;
+    margin: 10px 0;
+    color: #1E1E2E;
+    width: 80%;
+    max-width: 400px;
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintArea, #certPrintArea * { visibility: visible; }
+    #certPrintArea { position: fixed; left: 0; top: 0; width: 100%; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌈 Spotlight 2: Food &amp; New Year (10 Игр) 🎄</h1>
+  <div class="top-bar">
+    <div class="star-badge">⭐ <span id="starCount">0</span> / 200</div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+    <button class="top-btn btn-home" onclick="showMenu()">🏠 Все игры</button>
+    <button class="top-btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВКЛ</button>
+    <button class="top-btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+    <button class="top-btn btn-cert" onclick="openCertModal()">🏆 Сертификат</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- MENU SCREEN -->
+  <div id="menuScreen" class="screen active">
+    <div class="menu-grid">
+      <div class="game-card gc-1" onclick="startGame(1)">
+        <div class="game-icon">🇬🇧🇷🇺</div>
+        <div class="game-title">1. Вкусный переводчик</div>
+        <div class="game-desc">Переведи слова о еде и празднике с английского на русский</div>
+        <div class="game-stars" id="g1-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-2" onclick="startGame(2)">
+        <div class="game-icon">🔊👂</div>
+        <div class="game-title">2. Угадай на слух</div>
+        <div class="game-desc">Послушай диктора и выбери правильную картинку со словом</div>
+        <div class="game-stars" id="g2-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-3" onclick="startGame(3)">
+        <div class="game-icon">🌍🍽️</div>
+        <div class="game-title">3. Британия или Россия?</div>
+        <div class="game-desc">Распредели блюда по странам (UK vs Russia)</div>
+        <div class="game-stars" id="g3-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-4" onclick="startGame(4)">
+        <div class="game-icon">🔤🧩</div>
+        <div class="game-title">4. Собери слово</div>
+        <div class="game-desc">Составь английское слово из перепутанных букв</div>
+        <div class="game-stars" id="g4-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-5" onclick="startGame(5)">
+        <div class="game-icon">🎅🎄</div>
+        <div class="game-title">5. Новогодняя ёлка</div>
+        <div class="game-desc">Угадай все символы Рождества и Нового года</div>
+        <div class="game-stars" id="g5-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-6" onclick="startGame(6)">
+        <div class="game-icon">🃏✨</div>
+        <div class="game-title">6. Мемори: Найди пару</div>
+        <div class="game-desc">Открой карточки и найди все пары «слово — перевод»</div>
+        <div class="game-stars" id="g6-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-7" onclick="startGame(7)">
+        <div class="game-icon">✅❌</div>
+        <div class="game-title">7. Правда или Ложь?</div>
+        <div class="game-desc">Проверь факты из текстов учебника (стр. 56 и 64)</div>
+        <div class="game-stars" id="g7-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-8" onclick="startGame(8)">
+        <div class="game-icon">💬🎉</div>
+        <div class="game-title">8. Поздравь друга!</div>
+        <div class="game-desc">Собери новогодний диалог Оли и Димы без ошибок</div>
+        <div class="game-stars" id="g8-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-9" onclick="startGame(9)">
+        <div class="game-icon">🍌🍨</div>
+        <div class="game-title">9. Любимая еда (Portfolio)</div>
+        <div class="game-desc">Вставь пропущенные слова в рассказ о любимой еде</div>
+        <div class="game-stars" id="g9-stars">⭐ 0 / 20</div>
+      </div>
+      <div class="game-card gc-10" onclick="startGame(10)">
+        <div class="game-icon">🏆⚡</div>
+        <div class="game-title">10. Супер-блиц Чемпиона</div>
+        <div class="game-desc">Финальная проверка всех слов и фраз!</div>
+        <div class="game-stars" id="g10-stars">⭐ 0 / 20</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAY SCREEN -->
+  <div id="playScreen" class="screen">
+    <div class="play-box">
+      <div class="play-header">
+        <h2 class="play-title" id="playTitle">Игра</h2>
+        <div class="star-badge" id="gameRoundInfo">Вопрос 1 / 5</div>
+      </div>
+      <div id="gameArea"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+      <button class="top-btn btn-home" style="margin-top:15px;" onclick="showMenu()">⬅ Вернуться в меню</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET MODAL -->
+<div id="cheatModal" class="modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal('cheatModal')">&times;</button>
+    <h2 style="color:#FF3366; text-align:center;">📖 Шпаргалка на русском языке (Spotlight 2)</h2>
+    <p style="text-align:center; color:#555;">Нажми на кнопку 🔊 рядом со словом, чтобы услышать произношение!</p>
+
+    <h3>🇬🇧 Популярная еда в Великобритании (стр. 56)</h3>
+    <table class="cheat-table">
+      <tr><th>Английское слово</th><th>Транскрипция / Чтение</th><th>Перевод</th><th>Озвучка</th></tr>
+      <tr><td><b>Fish and chips</b></td><td>[фиш энд чипс]</td><td>Рыба с картофелем фри</td><td><button class="speak-btn" onclick="speak('Fish and chips')">🔊</button></td></tr>
+      <tr><td><b>Kebab</b></td><td>[кэбаб]</td><td>Кебаб / шаурма</td><td><button class="speak-btn" onclick="speak('Kebab')">🔊</button></td></tr>
+      <tr><td><b>Curry</b></td><td>[кари]</td><td>Карри (острое блюдо с рисом)</td><td><button class="speak-btn" onclick="speak('Curry')">🔊</button></td></tr>
+      <tr><td><b>bananas</b></td><td>[бэнаназ]</td><td>бананы</td><td><button class="speak-btn" onclick="speak('bananas')">🔊</button></td></tr>
+      <tr><td><b>ice cream</b></td><td>[айс крим]</td><td>мороженое</td><td><button class="speak-btn" onclick="speak('ice cream')">🔊</button></td></tr>
+      <tr><td><b>apples</b></td><td>[эплз]</td><td>яблоки</td><td><button class="speak-btn" onclick="speak('apples')">🔊</button></td></tr>
+    </table>
+
+    <h3>🇷🇺 Традиционная русская еда и еда детей (стр. 64)</h3>
+    <table class="cheat-table">
+      <tr><th>Английское слово</th><th>Транскрипция / Чтение</th><th>Перевод</th><th>Озвучка</th></tr>
+      <tr><td><b>pirozhki (pies)</b></td><td>[пирожки / пайз]</td><td>пирожки</td><td><button class="speak-btn" onclick="speak('pies')">🔊</button></td></tr>
+      <tr><td><b>okroshka</b></td><td>[окрошка]</td><td>окрошка</td><td><button class="speak-btn" onclick="speak('okroshka')">🔊</button></td></tr>
+      <tr><td><b>borshch</b></td><td>[борщ]</td><td>борщ</td><td><button class="speak-btn" onclick="speak('borshch')">🔊</button></td></tr>
+      <tr><td><b>pelmeni (dumplings)</b></td><td>[пельмени / дамплингз]</td><td>пельмени</td><td><button class="speak-btn" onclick="speak('dumplings')">🔊</button></td></tr>
+      <tr><td><b>chicken</b></td><td>[чикен]</td><td>курица</td><td><button class="speak-btn" onclick="speak('chicken')">🔊</button></td></tr>
+      <tr><td><b>chips</b></td><td>[чипс]</td><td>картофель фри / чипсы</td><td><button class="speak-btn" onclick="speak('chips')">🔊</button></td></tr>
+      <tr><td><b>pizza</b></td><td>[питса]</td><td>пицца</td><td><button class="speak-btn" onclick="speak('pizza')">🔊</button></td></tr>
+      <tr><td><b>burgers</b></td><td>[бёгэрз]</td><td>бургеры</td><td><button class="speak-btn" onclick="speak('burgers')">🔊</button></td></tr>
+      <tr><td><b>cakes</b></td><td>[кейкс]</td><td>пирожные / торты</td><td><button class="speak-btn" onclick="speak('cakes')">🔊</button></td></tr>
+      <tr><td><b>fruits</b></td><td>[фрутс]</td><td>фрукты</td><td><button class="speak-btn" onclick="speak('fruits')">🔊</button></td></tr>
+    </table>
+
+    <h3>🎄 Новый год и Рождество (стр. 57)</h3>
+    <table class="cheat-table">
+      <tr><th>Английское слово</th><th>Транскрипция / Чтение</th><th>Перевод</th><th>Озвучка</th></tr>
+      <tr><td><b>Christmas tree</b></td><td>[крисмэс три]</td><td>рождественская / новогодняя ёлка</td><td><button class="speak-btn" onclick="speak('Christmas tree')">🔊</button></td></tr>
+      <tr><td><b>Father Christmas</b></td><td>[фазэ крисмэс]</td><td>Дед Мороз / Санта-Клаус</td><td><button class="speak-btn" onclick="speak('Father Christmas')">🔊</button></td></tr>
+      <tr><td><b>present</b></td><td>[прэзэнт]</td><td>подарок</td><td><button class="speak-btn" onclick="speak('present')">🔊</button></td></tr>
+      <tr><td><b>snowman</b></td><td>[сноумэн]</td><td>снеговик</td><td><button class="speak-btn" onclick="speak('snowman')">🔊</button></td></tr>
+      <tr><td><b>candle</b></td><td>[кэндл]</td><td>свеча</td><td><button class="speak-btn" onclick="speak('candle')">🔊</button></td></tr>
+      <tr><td><b>decorations</b></td><td>[дэкэрэйшнз]</td><td>ёлочные украшения / игрушки</td><td><button class="speak-btn" onclick="speak('decorations')">🔊</button></td></tr>
+      <tr><td><b>candy cane</b></td><td>[кэнди кейн]</td><td>леденец-трость</td><td><button class="speak-btn" onclick="speak('candy cane')">🔊</button></td></tr>
+      <tr><td><b>bells</b></td><td>[бэлз]</td><td>колокольчики</td><td><button class="speak-btn" onclick="speak('bells')">🔊</button></td></tr>
+      <tr><td><b>Christmas pudding</b></td><td>[крисмэс пудинг]</td><td>рождественский пудинг</td><td><button class="speak-btn" onclick="speak('Christmas pudding')">🔊</button></td></tr>
+    </table>
+
+    <h3>💬 Полезные фразы для разговора</h3>
+    <ul>
+      <li><b>My favourite food is...</b> — Моя любимая еда — это... <button class="speak-btn" onclick="speak('My favourite food is bananas and ice cream')">🔊</button></li>
+      <li><b>Yummy!</b> — Вкуснятина! <button class="speak-btn" onclick="speak('Yummy!')">🔊</button></li>
+      <li><b>I like apples too.</b> — Я тоже люблю яблоки. <button class="speak-btn" onclick="speak('I like apples too')">🔊</button></li>
+      <li><b>Happy New Year to you!</b> — С Новым годом тебя! <button class="speak-btn" onclick="speak('Happy New Year to you!')">🔊</button></li>
+      <li><b>Thank you! Happy New Year to you too.</b> — Спасибо! И тебя с Новым годом. <button class="speak-btn" onclick="speak('Thank you! Happy New Year to you too.')">🔊</button></li>
+    </ul>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div id="certModal" class="modal">
+  <div class="modal-content">
+    <button class="close-modal no-print" onclick="closeModal('certModal')">&times;</button>
+    <div id="certStatusBanner" class="no-print" style="text-align:center; margin-bottom:15px;"></div>
+    <div id="certPrintArea" class="cert-box">
+      <div style="font-size:3em;">🏆⭐🎄</div>
+      <div class="cert-title">Сертификат Чемпиона</div>
+      <p style="font-size:1.2em;">Настоящим сертификатом награждается</p>
+      <input type="text" class="cert-name-input" id="studentName" placeholder="Впиши имя и фамилию ученика">
+      <p style="font-size:1.15em; max-width:600px; margin:15px auto;">
+        за успешное прохождение <b>10 интерактивных игр</b> по английскому языку (Spotlight 2: «Food Favourites», «Typical Russian Food», «New Year and Christmas») и отличный результат!
+      </p>
+      <div style="font-size:1.5em; font-weight:900; color:#D9480F; margin:15px 0;">
+        Набрано звёзд: <span id="certStars">0</span> из 200 ⭐
+      </div>
+      <div style="display:flex; justify-content:space-around; margin-top:25px; font-weight:bold; color:#555;">
+        <div>Дата: <span id="certDate"></span></div>
+        <div>Оценка: ОТЛИЧНО (5+) 🌟</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:20px;" class="no-print">
+      <button class="top-btn btn-cert" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- DATA ---
+const VOCAB = [
+  { en: "Fish and chips", ru: "Рыба с картофелем фри", emoji: "🐟🍟", cat: "uk" },
+  { en: "Kebab", ru: "Кебаб", emoji: "🥙", cat: "uk" },
+  { en: "Curry", ru: "Карри", emoji: "🍛", cat: "uk" },
+  { en: "pirozhki", ru: "Пирожки", emoji: "🥟", cat: "ru" },
+  { en: "okroshka", ru: "Окрошка", emoji: "🥣", cat: "ru" },
+  { en: "borshch", ru: "Борщ", emoji: "🍲", cat: "ru" },
+  { en: "pelmeni", ru: "Пельмени", emoji: "🥟", cat: "ru" },
+  { en: "bananas", ru: "Бананы", emoji: "🍌", cat: "food" },
+  { en: "ice cream", ru: "Мороженое", emoji: "🍨", cat: "food" },
+  { en: "apples", ru: "Яблоки", emoji: "🍎", cat: "food" },
+  { en: "chicken", ru: "Курица", emoji: "🍗", cat: "food" },
+  { en: "pizza", ru: "Пицца", emoji: "🍕", cat: "food" },
+  { en: "burgers", ru: "Бургеры", emoji: "🍔", cat: "food" },
+  { en: "cakes", ru: "Пирожные / торты", emoji: "🧁", cat: "food" },
+  { en: "fruits", ru: "Фрукты", emoji: "🍓", cat: "food" },
+  { en: "Christmas tree", ru: "Новогодняя ёлка", emoji: "🎄", cat: "ny" },
+  { en: "Father Christmas", ru: "Дед Мороз", emoji: "🎅", cat: "ny" },
+  { en: "present", ru: "Подарок", emoji: "🎁", cat: "ny" },
+  { en: "snowman", ru: "Снеговик", emoji: "⛄", cat: "ny" },
+  { en: "candle", ru: "Свеча", emoji: "🕯️", cat: "ny" },
+  { en: "decorations", ru: "Ёлочные украшения", emoji: "🔮", cat: "ny" },
+  { en: "candy cane", ru: "Леденец-трость", emoji: "🍬", cat: "ny" },
+  { en: "bells", ru: "Колокольчики", emoji: "🔔", cat: "ny" },
+  { en: "Christmas pudding", ru: "Рождественский пудинг", emoji: "🍮", cat: "ny" }
+];
+
+let gameScores = [0,0,0,0,0,0,0,0,0,0]; // max 20 each = 200 total
+let currentGame = 0;
+let roundIdx = 0;
+let roundQuestions = [];
+
+// --- AUDIO & MUSIC (Web Audio API + SpeechSynthesis) ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.08) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessSound() {
+  playTone(523.25, 0.12, 'triangle', 0.15);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.15), 100);
+  setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.15), 200);
+}
+
+function playErrorSound() {
+  playTone(220, 0.2, 'sawtooth', 0.1);
+  setTimeout(() => playTone(180, 0.3, 'sawtooth', 0.1), 150);
+}
+
+// Cheerful Jingle Bells / Festive melody loop
+const MELODY = [
+  [330, 0.25], [330, 0.25], [330, 0.5],
+  [330, 0.25], [330, 0.25], [330, 0.5],
+  [330, 0.25], [392, 0.25], [261, 0.35], [293, 0.15], [330, 0.8],
+  [349, 0.25], [349, 0.25], [349, 0.35], [349, 0.15],
+  [349, 0.25], [330, 0.25], [330, 0.25], [330, 0.25],
+  [330, 0.25], [293, 0.25], [293, 0.25], [330, 0.25], [293, 0.5], [392, 0.5]
+];
+let noteStep = 0;
+
+function startMusicLoop() {
+  if (musicTimer) clearTimeout(musicTimer);
+  if (!musicPlaying) return;
+  const [freq, dur] = MELODY[noteStep % MELODY.length];
+  playTone(freq, dur * 0.9, 'sine', 0.04);
+  noteStep++;
+  musicTimer = setTimeout(startMusicLoop, dur * 1000);
+}
+
+function toggleMusic() {
+  initAudio();
+  musicPlaying = !musicPlaying;
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    startMusicLoop();
+  } else {
+    btn.textContent = '🔇 Музыка: ВЫКЛ';
+    if (musicTimer) clearTimeout(musicTimer);
+  }
+}
+
+document.body.addEventListener('click', function autoStartOnce() {
+  if (!musicPlaying) {
+    musicPlaying = true;
+    document.getElementById('musicBtn').textContent = '🎵 Музыка: ВКЛ';
+    startMusicLoop();
+  }
+  document.body.removeEventListener('click', autoStartOnce);
+}, { once: true });
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = 0.88;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// --- NAVIGATION & SCORES ---
+function updateStarsUI() {
+  const total = gameScores.reduce((a, b) => a + b, 0);
+  document.getElementById('starCount').textContent = total;
+  const pct = Math.min(100, (total / 200) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  for (let i = 0; i < 10; i++) {
+    document.getElementById(`g${i+1}-stars`).textContent = `⭐ ${gameScores[i]} / 20`;
+  }
+}
+
+function awardStars(gameNum, pts) {
+  gameScores[gameNum - 1] = Math.min(20, gameScores[gameNum - 1] + pts);
+  updateStarsUI();
+}
+
+function showMenu() {
+  document.getElementById('playScreen').classList.remove('active');
+  document.getElementById('menuScreen').classList.add('active');
+  document.getElementById('feedbackMsg').textContent = '';
+}
+
+function openModal(id) {
+  document.getElementById(id).style.display = 'block';
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function openCertModal() {
+  const total = gameScores.reduce((a, b) => a + b, 0);
+  document.getElementById('certStars').textContent = total;
+  const today = new Date();
+  document.getElementById('certDate').textContent = today.toLocaleDateString('ru-RU');
+  const banner = document.getElementById('certStatusBanner');
+  if (total >= 200) {
+    banner.innerHTML = `<div style="background:#D3F9D8; color:#2B8A3E; padding:12px; border-radius:15px; font-weight:bold; font-size:1.1em;">🎉 Поздравляем! Ты набрал максимальные 200 звёзд! Сертификат полностью разблокирован!</div>`;
+  } else {
+    banner.innerHTML = `<div style="background:#FFF3BF; color:#D9480F; padding:12px; border-radius:15px; font-weight:bold;">⭐ У тебя сейчас ${total} из 200 звёзд. Собери все 200 звёзд в играх, чтобы получить золотой результат!</div>`;
+  }
+  openModal('certModal');
+}
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+// --- GAME ENGINE ---
+function startGame(num) {
+  currentGame = num;
+  roundIdx = 0;
+  gameScores[num - 1] = 0; // reset current game score for fresh run
+  updateStarsUI();
+  document.getElementById('menuScreen').classList.remove('active');
+  document.getElementById('playScreen').classList.add('active');
+  document.getElementById('feedbackMsg').textContent = '';
+
+  const titles = [
+    "1. Вкусный переводчик 🇬🇧🇷🇺",
+    "2. Угадай на слух 🔊👂",
+    "3. Британия или Россия? 🌍🍽️",
+    "4. Собери слово 🔤🧩",
+    "5. Новогодняя ёлка 🎅🎄",
+    "6. Мемори: Найди пару 🃏✨",
+    "7. Правда или Ложь? ✅❌",
+    "8. Поздравь друга! 💬🎉",
+    "9. Любимая еда (Portfolio) 🍌🍨",
+    "10. Супер-блиц Чемпиона 🏆⚡"
+  ];
+  document.getElementById('playTitle').textContent = titles[num - 1];
+
+  if (num === 1) roundQuestions = shuffle(VOCAB).slice(0, 5);
+  if (num === 2) roundQuestions = shuffle(VOCAB).slice(0, 5);
+  if (num === 3) {
+    roundQuestions = shuffle([
+      { en: "Fish and chips", emoji: "🐟🍟", ans: "uk" },
+      { en: "Kebab", emoji: "🥙", ans: "uk" },
+      { en: "Curry", emoji: "🍛", ans: "uk" },
+      { en: "pirozhki (pies)", emoji: "🥟", ans: "ru" },
+      { en: "okroshka", emoji: "🥣", ans: "ru" },
+      { en: "borshch", emoji: "🍲", ans: "ru" },
+      { en: "pelmeni (dumplings)", emoji: "🥟", ans: "ru" }
+    ]).slice(0, 5);
+  }
+  if (num === 4) {
+    roundQuestions = shuffle([
+      { word: "CURRY", ru: "Карри 🍛" },
+      { word: "KEBAB", ru: "Кебаб 🥙" },
+      { word: "PIZZA", ru: "Пицца 🍕" },
+      { word: "CAKES", ru: "Пирожные 🧁" },
+      { word: "BELLS", ru: "Колокольчики 🔔" },
+      { word: "CANDLE", ru: "Свеча 🕯️" },
+      { word: "PRESENT", ru: "Подарок 🎁" },
+      { word: "SNOWMAN", ru: "Снеговик ⛄" }
+    ]).slice(0, 5);
+  }
+  if (num === 5) roundQuestions = shuffle(VOCAB.filter(v => v.cat === 'ny')).slice(0, 5);
+  if (num === 6) {
+    renderMemoryGame();
+    return;
+  }
+  if (num === 7) {
+    roundQuestions = shuffle([
+      { q: "Fish and chips, Kebab и Curry — популярная еда в Великобритании (the UK).", ans: true },
+      { q: "Okroshka и borshch — традиционная английская еда.", ans: false },
+      { q: "Дети в России любят chicken, chips, pizza, burgers, cakes, ice cream и fruits.", ans: true },
+      { q: "Bananas и ice cream — любимая еда автора проекта на странице 56.", ans: true },
+      { q: "Слово «pelmeni» переводится на английский как «pies».", ans: false },
+      { q: "Слово «snowman» означает «снеговик».", ans: true }
+    ]).slice(0, 5);
+  }
+  if (num === 8) {
+    roundQuestions = [
+      { prompt: "Оля хочет поздравить Диму с Новым годом. Что она скажет?", speakTxt: "Happy New Year to you, Dima!", correct: "Happy New Year to you, Dima!", wrong: ["My favourite food is pizza.", "Yummy! I like apples.", "Fish and chips, please."] },
+      { prompt: "Дима отвечает Оле: «Спасибо, Оля. И тебя с Новым годом!» Выбери фразу:", speakTxt: "Thank you, Olga. Happy New Year to you too.", correct: "Thank you, Olga. Happy New Year to you too.", wrong: ["Christmas tree and bells.", "In Russia people love borshch.", "Father Christmas is here."] },
+      { prompt: "Как Оля поблагодарит Диму в конце диалога?", speakTxt: "Thank you, Dima.", correct: "Thank you, Dima.", wrong: ["Candy cane!", "Yummy!", "Bananas and ice cream."] },
+      { prompt: "Как сказать по-английски «С Новым годом тебя!»?", speakTxt: "Happy New Year to you!", correct: "Happy New Year to you!", wrong: ["Happy Birthday to you!", "Merry Christmas tree!", "Thank you too!"] },
+      { prompt: "Как сказать «И тебя с Новым годом» (слово «тоже» в конце)?", speakTxt: "Happy New Year to you too.", correct: "Happy New Year to you too.", wrong: ["Happy New Year to you one.", "Happy New Year to you yummy.", "Happy New Year to you food."] }
+    ];
+  }
+  if (num === 9) {
+    roundQuestions = [
+      { sentence: "My ___ food is bananas and ice cream.", speakTxt: "My favourite food is bananas and ice cream.", correct: "favourite", opts: ["favourite", "snowman", "candle", "bells"] },
+      { sentence: "Bananas and ice cream! ___!", speakTxt: "Yummy!", correct: "Yummy", opts: ["Yummy", "Pudding", "Kebab", "Tree"] },
+      { sentence: "I ___ apples too.", speakTxt: "I like apples too.", correct: "like", opts: ["like", "present", "curry", "chips"] },
+      { sentence: "In Russia people ___ pirozhki, okroshka, borshch and pelmeni.", speakTxt: "In Russia people love pirozhki, okroshka, borshch and pelmeni.", correct: "love", opts: ["love", "candle", "snowman", "tree"] },
+      { sentence: "Children's favourite ___ is chicken, chips, pizza and burgers.", speakTxt: "Children's favourite food is chicken, chips, pizza and burgers.", correct: "food", opts: ["food", "bells", "present", "Christmas"] }
+    ];
+  }
+  if (num === 10) {
+    roundQuestions = shuffle([
+      { q: "Как переводится «Christmas pudding»?", speakTxt: "Christmas pudding", correct: "Рождественский пудинг 🍮", opts: ["Рождественский пудинг 🍮", "Леденец-трость 🍬", "Снеговик ⛄", "Пирожки 🥟"] },
+      { q: "Как по-английски «пельмени»?", speakTxt: "pelmeni, dumplings", correct: "pelmeni (dumplings) 🥟", opts: ["pelmeni (dumplings) 🥟", "pirozhki (pies) 🥧", "curry 🍛", "cakes 🧁"] },
+      { q: "Что означает слово «Yummy!»?", speakTxt: "Yummy!", correct: "Вкуснятина! 😋", opts: ["Вкуснятина! 😋", "Подарок! 🎁", "Свеча! 🕯️", "Спасибо! 🙏"] },
+      { q: "Как переводится «candy cane»?", speakTxt: "candy cane", correct: "Леденец-трость 🍬", opts: ["Леденец-трость 🍬", "Колокольчики 🔔", "Свеча 🕯️", "Курица 🍗"] },
+      { q: "Выбери перевод слова «decorations»:", speakTxt: "decorations", correct: "Ёлочные украшения 🔮", opts: ["Ёлочные украшения 🔮", "Фрукты 🍓", "Мороженое 🍨", "Борщ 🍲"] }
+    ]);
+  }
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const area = document.getElementById('gameArea');
+  const fb = document.getElementById('feedbackMsg');
+  fb.textContent = '';
+
+  if (roundIdx >= 5) {
+    area.innerHTML = `
+      <div style="font-size:4em;">🎉⭐🎉</div>
+      <h2>Игра пройдена!</h2>
+      <p style="font-size:1.3em;">Ты заработал <b>${gameScores[currentGame - 1]} из 20 звёзд</b> в этой игре!</p>
+      <button class="top-btn btn-cert" onclick="showMenu()">Выбрать следующую игру ➡</button>
+    `;
+    playSuccessSound();
+    return;
+  }
+
+  document.getElementById('gameRoundInfo').textContent = `Вопрос ${roundIdx + 1} / 5`;
+  const item = roundQuestions[roundIdx];
+
+  if (currentGame === 1 || currentGame === 5) {
+    const distractors = shuffle(VOCAB.filter(v => v.en !== item.en)).slice(0, 3);
+    const options = shuffle([item, ...distractors]);
+    area.innerHTML = `
+      <div class="question-box">
+        <div style="font-size:2.5em;">${item.emoji}</div>
+        <div>${item.en}</div>
+        <button class="speak-btn" onclick="speak('${item.en}')">🔊 Послушать</button>
+      </div>
+      <div class="options-grid">
+        ${options.map(o => `<button class="opt-btn" onclick="checkChoice(this, ${o.en === item.en})">${o.ru}</button>`).join('')}
+      </div>
+    `;
+    speak(item.en);
+  }
+  else if (currentGame === 2) {
+    const distractors = shuffle(VOCAB.filter(v => v.en !== item.en)).slice(0, 3);
+    const options = shuffle([item, ...distractors]);
+    area.innerHTML = `
+      <div class="question-box">
+        <div>Нажми на кнопку, послушай слово и выбери ответ:</div>
+        <button class="speak-btn" style="font-size:1.4em; padding:14px 28px;" onclick="speak('${item.en}')">🔊 Слушать слово</button>
+      </div>
+      <div class="options-grid">
+        ${options.map(o => `<button class="opt-btn" onclick="checkChoice(this, ${o.en === item.en})">${o.emoji} ${o.ru}</button>`).join('')}
+      </div>
+    `;
+    speak(item.en);
+  }
+  else if (currentGame === 3) {
+    area.innerHTML = `
+      <div class="question-box">
+        <div style="font-size:2.8em;">${item.emoji}</div>
+        <div>${item.en}</div>
+        <button class="speak-btn" onclick="speak('${item.en}')">🔊 Послушать</button>
+      </div>
+      <div class="options-grid">
+        <button class="opt-btn" onclick="checkChoice(this, '${item.ans}' === 'uk')">🇬🇧 Великобритания (The UK)</button>
+        <button class="opt-btn" onclick="checkChoice(this, '${item.ans}' === 'ru')">🇷🇺 Россия (Russia)</button>
+      </div>
+    `;
+    speak(item.en);
+  }
+  else if (currentGame === 4) {
+    renderSpellingRound(item);
+  }
+  else if (currentGame === 7) {
+    area.innerHTML = `
+      <div class="question-box">${item.q}</div>
+      <div class="options-grid">
+        <button class="opt-btn" onclick="checkChoice(this, ${item.ans === true})">✅ Правда (True)</button>
+        <button class="opt-btn" onclick="checkChoice(this, ${item.ans === false})">❌ Ложь (False)</button>
+      </div>
+    `;
+  }
+  else if (currentGame === 8) {
+    const opts = shuffle([item.correct, ...item.wrong]);
+    area.innerHTML = `
+      <div class="question-box">
+        <div>${item.prompt}</div>
+        <button class="speak-btn" onclick="speak('${item.speakTxt}')">🔊 Подсказка голосом</button>
+      </div>
+      <div class="options-grid">
+        ${opts.map(o => `<button class="opt-btn" onclick="checkChoice(this, ${o === item.correct})">${o}</button>`).join('')}
+      </div>
+    `;
+  }
+  else if (currentGame === 9) {
+    const opts = shuffle(item.opts);
+    area.innerHTML = `
+      <div class="question-box">
+        <div style="font-size:1.3em;">${item.sentence}</div>
+        <button class="speak-btn" onclick="speak('${item.speakTxt}')">🔊 Послушать фразу</button>
+      </div>
+      <div class="options-grid">
+        ${opts.map(o => `<button class="opt-btn" onclick="checkChoice(this, '${o}' === '${item.correct}')">${o}</button>`).join('')}
+      </div>
+    `;
+  }
+  else if (currentGame === 10) {
+    const opts = shuffle(item.opts);
+    area.innerHTML = `
+      <div class="question-box">
+        <div>${item.q}</div>
+        <button class="speak-btn" onclick="speak('${item.speakTxt}')">🔊 Озвучить</button>
+      </div>
+      <div class="options-grid">
+        ${opts.map(o => `<button class="opt-btn" onclick="checkChoice(this, '${o}' === '${item.correct}')">${o}</button>`).join('')}
+      </div>
+    `;
+    speak(item.speakTxt);
+  }
+}
+
+function checkChoice(btn, isCorrect) {
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedbackMsg');
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.style.color = '#2B8A3E';
+    fb.textContent = '🌟 Отлично! +4 звезды!';
+    awardStars(currentGame, 4);
+    playSuccessSound();
+  } else {
+    btn.classList.add('wrong');
+    fb.style.color = '#C92A2A';
+    fb.textContent = '😅 Ой, мимо! Запоминаем и идём дальше!';
+    playErrorSound();
+  }
+
+  setTimeout(() => {
+    roundIdx++;
+    renderQuestion();
+  }, 1300);
+}
+
+// --- GAME 4: SPELLING ---
+let spellTarget = "";
+let spellLetters = [];
+let spellPicked = [];
+
+function renderSpellingRound(item) {
+  spellTarget = item.word.toUpperCase();
+  spellLetters = shuffle(spellTarget.split('').map((ch, idx) => ({ ch, idx, used: false })));
+  spellPicked = [];
+  updateSpellingUI(item);
+  speak(item.word.toLowerCase());
+}
+
+function updateSpellingUI(item) {
+  const area = document.getElementById('gameArea');
+  area.innerHTML = `
+    <div class="question-box">
+      <div>Собери английское слово: <b>${item.ru}</b></div>
+      <button class="speak-btn" onclick="speak('${item.word.toLowerCase()}')">🔊 Послушать слово</button>
+    </div>
+    <div class="word-slots">
+      ${Array.from({length: spellTarget.length}).map((_, i) => `
+        <div class="slot-tile" onclick="removeSpellLetter(${i})">${spellPicked[i] ? spellPicked[i].ch : ''}</div>
+      `).join('')}
+    </div>
+    <div class="letter-bank">
+      ${spellLetters.map((l, i) => `
+        <div class="letter-tile ${l.used ? 'used' : ''}" onclick="pickSpellLetter(${i})">${l.ch}</div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function pickSpellLetter(bankIdx) {
+  if (spellPicked.length >= spellTarget.length) return;
+  const item = roundQuestions[roundIdx];
+  spellLetters[bankIdx].used = true;
+  spellPicked.push(spellLetters[bankIdx]);
+  updateSpellingUI(item);
+
+  if (spellPicked.length === spellTarget.length) {
+    const formed = spellPicked.map(x => x.ch).join('');
+    const fb = document.getElementById('feedbackMsg');
+    if (formed === spellTarget) {
+      fb.style.color = '#2B8A3E';
+      fb.textContent = `🌟 Супер! ${spellTarget}! +4 звезды!`;
+      awardStars(4, 4);
+      playSuccessSound();
+      speak(spellTarget.toLowerCase());
+      setTimeout(() => {
+        roundIdx++;
+        renderQuestion();
+      }, 1300);
+    } else {
+      fb.style.color = '#C92A2A';
+      fb.textContent = '❌ Не совсем так! Нажми на буквы сверху, чтобы исправить.';
+      playErrorSound();
+    }
+  }
+}
+
+function removeSpellLetter(slotIdx) {
+  if (!spellPicked[slotIdx]) return;
+  const removed = spellPicked.splice(slotIdx, 1)[0];
+  removed.used = false;
+  document.getElementById('feedbackMsg').textContent = '';
+  updateSpellingUI(roundQuestions[roundIdx]);
+}
+
+// --- GAME 6: MEMORY ---
+let memCards = [];
+let memFlipped = [];
+let memMatchedCount = 0;
+
+function renderMemoryGame() {
+  document.getElementById('gameRoundInfo').textContent = `Найди 6 пар`;
+  const pairs = shuffle(VOCAB).slice(0, 6);
+  let deck = [];
+  pairs.forEach((p, id) => {
+    deck.push({ id, text: p.en, speak: p.en, type: 'en' });
+    deck.push({ id, text: `${p.emoji} ${p.ru}`, speak: p.en, type: 'ru' });
+  });
+  memCards = shuffle(deck);
+  memFlipped = [];
+  memMatchedCount = 0;
+
+  const area = document.getElementById('gameArea');
+  area.innerHTML = `
+    <p style="font-size:1.1em; font-weight:bold;">Открывай по 2 карточки и соединяй английское слово с переводом!</p>
+    <div class="memory-grid">
+      ${memCards.map((c, idx) => `
+        <div class="mem-card" id="mc-${idx}" onclick="flipMemCard(${idx})">❓</div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function flipMemCard(idx) {
+  if (memFlipped.length >= 2) return;
+  const el = document.getElementById(`mc-${idx}`);
+  if (el.classList.contains('flipped') || el.classList.contains('matched')) return;
+
+  el.classList.add('flipped');
+  el.textContent = memCards[idx].text;
+  speak(memCards[idx].speak);
+  memFlipped.push(idx);
+
+  if (memFlipped.length === 2) {
+    const [i1, i2] = memFlipped;
+    const c1 = memCards[i1];
+    const c2 = memCards[i2];
+    const fb = document.getElementById('feedbackMsg');
+
+    if (c1.id === c2.id && i1 !== i2) {
+      document.getElementById(`mc-${i1}`).classList.add('matched');
+      document.getElementById(`mc-${i2}`).classList.add('matched');
+      memFlipped = [];
+      memMatchedCount++;
+      playSuccessSound();
+      const pts = memMatchedCount === 6 ? 5 : 3;
+      awardStars(6, pts);
+      fb.style.color = '#2B8A3E';
+      fb.textContent = `🌟 Пара найдена! +${pts} звёзд!`;
+
+      if (memMatchedCount === 6) {
+        setTimeout(() => {
+          document.getElementById('gameArea').innerHTML = `
+            <div style="font-size:4em;">🎉🃏🎉</div>
+            <h2>Все пары найдены!</h2>
+            <p style="font-size:1.3em;">Ты заработал <b>${gameScores[5]} из 20 звёзд</b>!</p>
+            <button class="top-btn btn-cert" onclick="showMenu()">Выбрать следующую игру ➡</button>
+          `;
+        }, 1200);
+      }
+    } else {
+      playErrorSound();
+      fb.style.color = '#C92A2A';
+      fb.textContent = 'Не совпало! Попробуй ещё раз.';
+      setTimeout(() => {
+        document.getElementById(`mc-${i1}`).classList.remove('flipped');
+        document.getElementById(`mc-${i1}`).textContent = '❓';
+        document.getElementById(`mc-${i2}`).classList.remove('flipped');
+        document.getElementById(`mc-${i2}`).textContent = '❓';
+        memFlipped = [];
+        fb.textContent = '';
+      }, 1000);
+    }
+  }
+}
+
+updateStarsUI();
+</script>
+</body>
+</html>
